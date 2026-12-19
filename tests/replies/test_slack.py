@@ -21,13 +21,15 @@ if TYPE_CHECKING:
     from tests.conftest import FakeSlackWebApi
 
 PARENT_TS = "1700000000.000100"
-POSTED = {"ok": True, "ts": PARENT_TS}
-REACTED = {"ok": True}
-PARENT_MESSAGE: dict[str, Any] = {"ts": PARENT_TS, "bot_id": "B0HOOKBELL", "text": "Claude stopped"}
+
+
+def posted() -> dict[str, Any]:
+    return {"ok": True, "ts": PARENT_TS}
 
 
 def replies(*messages: dict[str, Any]) -> dict[str, Any]:
-    return {"ok": True, "messages": [PARENT_MESSAGE, *messages]}
+    parent_message = {"ts": PARENT_TS, "bot_id": "B0HOOKBELL", "text": "Claude stopped"}
+    return {"ok": True, "messages": [parent_message, *messages]}
 
 
 def human_reply(text: str, ts: str = "1700000000.000200", user: str = "U0ALLOWED") -> dict[str, Any]:
@@ -59,7 +61,7 @@ class TestSlackReplyChannel:
         fake_slack_web_api: FakeSlackWebApi,
     ) -> None:
         """Post the text to the channel, then return the allowed user's reply from its thread."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue("conversations.replies", replies(human_reply("Run the tests too")))
 
         reply = channel.ask("Claude stopped", timeout=60)
@@ -79,7 +81,7 @@ class TestSlackReplyChannel:
         fake_slack_web_api: FakeSlackWebApi,
     ) -> None:
         """Skip replies the filter rejects and return the first one it accepts."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue(
             "conversations.replies",
             replies(
@@ -100,7 +102,7 @@ class TestSlackReplyChannel:
         fake_clock: FakeClock,
     ) -> None:
         """Sleep one poll interval before every conversations.replies call until a reply arrives."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue("conversations.replies", replies(), replies(), replies(human_reply("ok")))
 
         reply = channel.ask("Claude stopped", timeout=60)
@@ -115,7 +117,7 @@ class TestSlackReplyChannel:
         fake_clock: FakeClock,
     ) -> None:
         """Return None at the deadline, cutting the last sleep short, and post the timeout notice in the thread."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue("conversations.replies", replies())
 
         reply = channel.ask("Claude stopped", timeout=12)
@@ -137,7 +139,7 @@ class TestSlackReplyChannel:
         fake_clock: FakeClock,
     ) -> None:
         """Stop waiting at the first poll after answered_elsewhere() turns True, and say so in the thread."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue("conversations.replies", replies())
         answers = iter([False, True])
 
@@ -160,7 +162,7 @@ class TestSlackReplyChannel:
         fake_clock: FakeClock,
     ) -> None:
         """Wait for Slack's Retry-After before the next poll after an HTTP 429."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue("conversations.replies", rate_limited("20"), replies(human_reply("ok")))
 
         reply = channel.ask("Claude stopped", timeout=60)
@@ -175,7 +177,7 @@ class TestSlackReplyChannel:
         fake_slack_web_api: FakeSlackWebApi,
     ) -> None:
         """Undo Slack's &lt; &gt; &amp; escapes in the reply text."""
-        fake_slack_web_api.queue("chat.postMessage", POSTED)
+        fake_slack_web_api.queue("chat.postMessage", posted())
         fake_slack_web_api.queue("conversations.replies", replies(human_reply("use a &lt;b&gt; tag &amp; retry")))
 
         reply = channel.ask("Claude stopped", timeout=60)
@@ -200,7 +202,7 @@ class TestSlackReplyChannel:
         emoji_name: str,
     ) -> None:
         """React to the reply's own message with the emoji that tells the user what hookbell made of it."""
-        fake_slack_web_api.queue("reactions.add", REACTED)
+        fake_slack_web_api.queue("reactions.add", {"ok": True})
 
         channel.acknowledge(Reply("ok", message_id="1700000000.000200"), outcome)
 

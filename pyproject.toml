@@ -4,19 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
-    # Type stubs for boto3's SNS client, needed for `uv run mypy` (strict mode) to type-check
-    # hookbell/notifiers/sns.py's session.client("sns") call and its publish() response.
-    "boto3-stubs[sns]>=1.40.64",
-    "bump-my-version",
-    # invokelint[basic] already depends on docformatter; this direct entry only exists so [tool.uv.sources] below can
-    # pin it to a git commit. The fix for removing one of the two blank lines before a top-level class when a module has
-    # no imports (https://github.com/PyCQA/docformatter/issues/350), which conflicts with Ruff's formatter, is not in
-    # any release yet (the latest is 1.7.8). The marker matches invokelint's own, which installs docformatter only on
-    # Python 3.10+, the floor of that commit too.
-    "docformatter; python_version >= '3.10'",
-    "invokelint[basic]>=0.19.0",
-    "pytest-mock>=3.11.1",
-    "pyvelocity; python_version >= '3.9'",
+  # Type stubs for boto3's SNS client, needed for `uv run mypy` (strict mode) to type-check
+  # hookbell/notifiers/sns.py's session.client("sns") call and its publish() response.
+  "boto3-stubs[sns]>=1.40.64",
+  "bump-my-version",
+  # invokelint[basic] already depends on docformatter; this direct entry only exists so [tool.uv.sources] below can
+  # pin it to a git commit. The fix for removing one of the two blank lines before a top-level class when a module has
+  # no imports (https://github.com/PyCQA/docformatter/issues/350), which conflicts with Ruff's formatter, is not in
+  # any release yet (the latest is 1.7.8). The marker matches invokelint's own, which installs docformatter only on
+  # Python 3.10+, the floor of that commit too.
+  "docformatter; python_version >= '3.10'",
+  "invokelint[basic]>=0.19.0",
+  "pytest-mock>=3.11.1",
+  "pyvelocity; python_version >= '3.9'",
 ]
 
 [project]
@@ -28,48 +28,49 @@ requires-python = ">=3.8"
 license = {file = "LICENSE"}
 keywords = ["hookbell"]
 authors = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 maintainers = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    # Hookbell runs as the `hookbell` console script, not primarily as an importable library.
-    "Environment :: Console",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Natural Language :: English",
-    "Operating System :: OS Independent",
-    # Hookbell posts notification messages to Slack, a chat platform.
-    "Topic :: Communications :: Chat",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Typing :: Typed",
+  "Development Status :: 4 - Beta",
+  # Hookbell runs as the `hookbell` console script, not primarily as an importable library.
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  # Hookbell posts notification messages to Slack, a chat platform.
+  "Topic :: Communications :: Chat",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
 ]
 dependencies = [
-    # AWS SDK backing hookbell/notifiers/sns.py's SnsNotifier.notify() call to sns.publish(). The
-    # >=1.37.38 floor is the version uv resolved when this dependency was added, not a specific
-    # feature this code requires.
-    "boto3>=1.37.38",
-    # Supplies the CA bundle for ssl.create_default_context(cafile=certifi.where()) in
-    # hookbell/notifiers/slack.py. Without it, that call would fall back to the platform's own CA
-    # store, which is missing or outdated on some minimal environments (e.g. slim containers) and
-    # would make the HTTPS POST to the Slack webhook fail with a certificate verification error.
-    "certifi>=2026.7.22",
-    # Provides the `@click.command()` CLI framework behind the `hookbell` console script:
-    # argument/--help handling and ClickException-based clean "Error: ..." messages with a
-    # guaranteed exit code (see hookbell/cli.py). Without it, hookbell would have no CLI entry
-    # point at all. The >=7.0 floor is the cookiecutter template's baseline, not a specific
-    # feature this code requires.
-    "click>=7.0",
+  # AWS SDK backing hookbell/notifiers/sns.py's SnsNotifier.notify() call to sns.publish(). The
+  # >=1.37.38 floor is the version uv resolved when this dependency was added, not a specific
+  # feature this code requires.
+  "boto3>=1.37.38",
+  # Supplies the CA bundle for ssl.create_default_context(cafile=certifi.where()) in
+  # hookbell/notifiers/slack.py. Without it, that call would fall back to the platform's own CA
+  # store, which is missing or outdated on some minimal environments (e.g. slim containers) and
+  # would make the HTTPS POST to the Slack webhook fail with a certificate verification error.
+  "certifi>=2026.7.22",
+  # Provides the `@click.command()` CLI framework behind the `hookbell` console script:
+  # argument/--help handling and ClickException-based clean "Error: ..." messages with a
+  # guaranteed exit code (see hookbell/cli.py). Without it, hookbell would have no CLI entry
+  # point at all. The >=7.0 floor is the cookiecutter template's baseline, not a specific
+  # feature this code requires.
+  "click>=7.0",
 ]
 
 [project.urls]
@@ -106,13 +107,13 @@ replace = '__version__ = "{new_version}"'
 
 [tool.coverage.report]
 exclude_also = [
-    # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
-    #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
-    "if TYPE_CHECKING:",
-    # Pylint will detect instead:
-    # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
-    #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
-    "raise NotImplementedError",
+  # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
+  #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
+  "if TYPE_CHECKING:",
+  # Pylint will detect instead:
+  # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
+  #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
+  "raise NotImplementedError",
 ]
 
 [tool.docformatter]
@@ -120,7 +121,7 @@ recursive = true
 # For compatibility with Black
 # - How to Configure docformatter — docformatter 1.7.5 documentation
 #   https://docformatter.readthedocs.io/en/stable/configuration.html#a-note-on-options-to-control-styles
-pre_summary_space = true
+black = true
 wrap-descriptions = 119
 wrap-summaries = 119
 [tool.flake8]
@@ -130,8 +131,7 @@ wrap-summaries = 119
 # This setting follows the Black documentation in case when we use flake8-bugbear:
 # - Using Black with other tools - Black 25.1.0 documentation
 #   https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html#bugbear
-# Set max_line_length to account for B950's 10% allowance to maintain consistency with pyvelocity
-max_line_length = 108
+max_line_length = 109
 extend_ignore = [
   # For compatibility with Black:
   # - Using Black with other tools - Black 25.1.0 documentation
@@ -144,6 +144,14 @@ extend_ignore = [
   # Cohesion may be in experimental.
   "H601",
 ]
+extend_select = [
+  # Since opinionated warnings (B9) in flake8-bugbear, including B950, are disabled by default:
+  # - PyCQA/flake8-bugbear: A plugin for Flake8 finding likely bugs and design problems in your program. Contains warnings that don't belong in pyflakes and pycodestyle.
+  #   https://github.com/PyCQA/flake8-bugbear#how-to-enable-opinionated-warnings
+  "B9",
+]
+# To run Flake8 in the sandbox of Claude Code, which denies creating Unix sockets required by multiprocessing.
+jobs = 1
 statistics = true
 show_source = true
 exclude = [
@@ -155,8 +163,8 @@ strict = true
 
 [tool.pylint]
 disable = [
-    # We check line length by flake8-bugbear B950.
-    "line-too-long",
+  # We check line length by flake8-bugbear B950.
+  "line-too-long",
 ]
 [tool.pylint.basic]
 docstring-min-length = "7"
@@ -172,7 +180,7 @@ min-public-methods = "1"
 
 [tool.pytest.ini_options]
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
 
 [tool.ruff]
@@ -180,44 +188,40 @@ line-length = 119
 
 [tool.ruff.lint]
 external = [
-    "DUO",  # dlint
-    "H",    # Openstack/hacking
+  # Since these rules of flake8-bugbear are in preview in Ruff and don't run by default,
+  # prevent Ruff from removing the noqa markers required by Flake8:
+  "B043",  # Do not call `delattr` with a constant attribute value
+  "B901",  # Using `yield` and `return {value}` in a generator function can lead to confusing behavior
+  "B903",  # Class could be dataclass or namedtuple
+  "B909",  # Mutation to loop iterable `{name}` during iteration
+  # Since Ruff doesn't implement this rule:
+  "B950",  # Line too long
+  "DUO",   # dlint
+  "H",     # Openstack/hacking
 ]
 select = [
-    "ALL",
-    # Since compatible with PEP257, we can check docstring style by Ruff and don't need to consider about docstring style separately:
-    # - Should the first line of a Python function docstring be in imperative mood? (ruff / pydocstyle D401)
-    #   https://zenn.dev/y_shinoda/articles/pydocstyle-d401
-    "D401",    # First line should be in imperative mood
+  "ALL",
+  # Since compatible with PEP257, we can check docstring style by Ruff and don't need to consider about docstring style separately:
+  # - Should the first line of a Python function docstring be in imperative mood? (ruff / pydocstyle D401)
+  #   https://zenn.dev/y_shinoda/articles/pydocstyle-d401
+  "D401",    # First line should be in imperative mood
 ]
 ignore = [
-    # lint.pydocstyle
-    # Reason: Docstring may be missed since docstring-min-length is set.
-    "D101",    # Missing docstring in public class
-    "D102",    # Missing docstring in public method
-    "D103",    # Missing docstring in public function
-    "D105",    # Missing docstring in magic method
-    "D106",    # Missing docstring in public nested class
-    "D107",    # Missing docstring in __init__
-    # Reason: Google styleguide changes from `rather than imperative` to `or imperative` and PEP 257 says `prescribes as command`:
-    # - styleguide/pyguide.md at 3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2 · google/styleguide
-    #   https://github.com/google/styleguide/blob/3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2/pyguide.md?plain=1#L2072-L2077
-    # - Project import generated by Copybara. · google/styleguide@ec302b3
-    #   https://github.com/google/styleguide/commit/ec302b363edada1d696c476dcaf69f310755f823#diff-e1f2a5c0feebbf5a01e735ab87d79b4bec2e684f40a67d37d1b69ffa0397b60eL1985
-    # - PEP 257 – Docstring Conventions | peps.python.org
-    #   https://peps.python.org/pep-0257/#one-line-docstrings
-    "D401",    # First line should be in imperative mood
-    # Reason: First line may ends with function signature for expression.
-    "D402",    # First line should not be the function’s “signature”
-    # Reason: First line may ends with ":" for expression.
-    "D415",    # First line should end with a period, question mark, or exclamation point
-    # Reason: `Line too long` is checked by flake8-bugbear.
-    "E501",    # Line too long ({width} > {limit})
+  # lint.pydocstyle
+  # Reason: Docstring may be missed since docstring-min-length is set.
+  "D101",    # Missing docstring in public class
+  "D102",    # Missing docstring in public method
+  "D103",    # Missing docstring in public function
+  "D105",    # Missing docstring in magic method
+  "D106",    # Missing docstring in public nested class
+  "D107",    # Missing docstring in __init__
+  # Reason: `Line too long` is checked by flake8-bugbear.
+  "E501",    # Line too long ({width} > {limit})
 ]
 unfixable = [
-    # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
-    #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
-    "PLC1901",
+  # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
+  #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
+  "PLC1901",
 ]
 
 [tool.ruff.lint.isort]
