@@ -30,7 +30,7 @@ class TestFileLastLineGetter:
         assert FileLastLineGetter(path).get_last_line() == '{"line": 1}'
 
 
-ENQUEUE = {"type": "queue-operation", "operation": "enqueue", "content": "Run the tests too"}
+ENQUEUE = json.dumps({"type": "queue-operation", "operation": "enqueue", "content": "Run the tests too"})
 
 
 def append_lines(path: Path, *lines: str) -> None:
@@ -47,13 +47,13 @@ class TestQueuedMessageWatcher:
         path.write_text('{"type": "assistant"}\n', encoding="utf-8")
         watcher = QueuedMessageWatcher(path)
 
-        append_lines(path, json.dumps(ENQUEUE) + "\n")
+        append_lines(path, ENQUEUE + "\n")
 
         assert watcher.has_queued_message()
 
     def test_ignores_an_enqueue_entry_written_before_creation(self, tmp_path: Path) -> None:
         path = tmp_path / "transcript.jsonl"
-        path.write_text(json.dumps(ENQUEUE) + "\n", encoding="utf-8")
+        path.write_text(ENQUEUE + "\n", encoding="utf-8")
 
         assert not QueuedMessageWatcher(path).has_queued_message()
 
@@ -78,7 +78,7 @@ class TestQueuedMessageWatcher:
         path = tmp_path / "transcript.jsonl"
         path.write_text("", encoding="utf-8")
         watcher = QueuedMessageWatcher(path)
-        append_lines(path, json.dumps(ENQUEUE) + "\n")
+        append_lines(path, ENQUEUE + "\n")
 
         assert watcher.has_queued_message()
         assert not watcher.has_queued_message()
@@ -88,7 +88,7 @@ class TestQueuedMessageWatcher:
         path = tmp_path / "transcript.jsonl"
         path.write_text("", encoding="utf-8")
         watcher = QueuedMessageWatcher(path)
-        line = json.dumps(ENQUEUE)
+        line = ENQUEUE
 
         append_lines(path, line[:10])
         assert not watcher.has_queued_message()
