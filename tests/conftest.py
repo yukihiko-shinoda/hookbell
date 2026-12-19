@@ -118,6 +118,21 @@ def _isolate_sns_secret_paths(
 
 
 @pytest.fixture(autouse=True)
+def _isolate_aws_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Give boto3 dummy credentials so it never looks up the real ones.
+
+    This is required because boto3.client() looks up credentials as soon as it creates a client, before botocore's
+    Stubber can take effect. Without this fixture, the result depends on the host:
+
+    - Where credentials are configured (e.g. in ~/.aws), tests load the real ones.
+    - Elsewhere, tests send requests to the EC2 instance metadata service (169.254.169.254), which returns the real
+      credentials of the IAM role on EC2, and can slow tests down until the requests time out on other hosts.
+    """
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "testing")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "testing")
+
+
+@pytest.fixture(autouse=True)
 def _isolate_slack_bot_settings(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory) -> None:
     """Start every test with no Slack bot settings, whatever the host's secret files and environment hold."""
     run_secrets = tmp_path_factory.mktemp("run-secrets")
